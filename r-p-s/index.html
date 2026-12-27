@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierre Feuille Ciseaux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="carte">
+    <h1>Pierre, feuille, ciseaux</h1>
+    <p>Le premier à 5 points gagne.</p>
+    <div>
+      <button class="choix" onclick="jouer('pierre')">✊ Pierre</button>
+      <button class="choix" onclick="jouer('feuille')">✋ Feuille</button>
+      <button class="choix" onclick="jouer('ciseaux')">✌️ Ciseaux</button>
+    </div>
+    <h2 id="resultat">À vous de jouer !</h2>
+    <p>Joueur : <b id="scoreJoueur">0</b> | Ordinateur : <b id="scoreOrdi">0</b></p>
+    <button onclick="reinitialiser()">Rejouer / Réinitialiser</button>
+    <h3>Historique</h3>
+    <ol id="historique" reversed></ol>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

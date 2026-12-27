@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0;
+   line-height: 1.6; 
+   color: #16302b; 
+   background: #f4f8f6; font-size: x-large;}
+
+img { display: block; 
+  width: 100%; 
+  aspect-ratio: 4 / 3; /*The aspect-ratio property allows you to define the ratio between width and height of an element.*/
+  object-fit: cover; 
+  background: #cfe0da; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem);
+   line-height: 1.15; }
+
+.entete { position: sticky; top: 0; 
+  display: flex; flex-wrap: wrap;
+   justify-content: space-between;
+    align-items: center; padding: 1rem 5%;
+     background: #5e0606; }
+
+.entete a { color: #fff; 
+  text-decoration: none; }
+
+.logo { font-size: 1.4rem; font-weight: bold; }
+
+.menu { display: none; width: 100%; flex-direction: column; gap: .75rem; padding-top: 1rem; }
+
+.menu.ouvert { display: flex; }
+
+
+section { padding: 3rem 5%; scroll-margin-top: 4rem; }
+
+.accueil { display: grid; gap: 2rem; align-items: center; }
+
+.bouton { display: inline-block; padding: .7rem 1.4rem; 
+  border: 0; border-radius: 4px; font: inherit; color: #fff; 
+  background: #a3341f; text-decoration: none; cursor: pointer; }
+
+
+.plats { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+.plat { background:#FAF6EE; text-align: center; border-bottom: 4px solid #723710; transition: transform .3s, box-shadow .3s; border: 2px solid #723710;}
+.plat:hover { transform: translateY(-6px); box-shadow: 0 8px 20px #0003; }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+input { font: inherit; padding: .5rem; }
+select,textarea {
+  width: 100%;        
+  padding: 0.5rem;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+
+footer { padding: 2rem 5%; text-align: center; color: #fff; background: #5e0606; }
+input[type="date"],input[type="time"] {
+  width: 25rem;
+}
+
+
+@media (min-width: 48rem) {
+  .menu { display: flex; width: auto; flex-direction: row; gap: 2rem; padding-top: 0; }
+  .accueil { grid-template-columns: 1fr 1fr; }
+}

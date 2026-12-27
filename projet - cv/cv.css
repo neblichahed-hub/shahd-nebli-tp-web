@@ -1,0 +1,12 @@
+h1 {
+    background-color: blue;
+
+}
+h3{
+    background-color: pink;
+}h1, h3 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+header{background-color:rgb(207, 193, 196);
+height:9em;}   /*a header does not have a length property in css

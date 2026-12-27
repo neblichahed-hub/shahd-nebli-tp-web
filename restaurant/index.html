@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mon restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer ></script> <!--defer = bool val , specifies that the script is downloaded in parallel to parsing the page, and executed after the page has finished parsing.-->
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="#accueil">Bienvenu</a>
+    <nav id="menu" class="menu">
+      <a href="#accueil">Accueil</a>
+      <a href="#carte">La carte</a>
+      <a href="#apropos">À propos</a>
+      <a href="#reservation">Réservation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="accueil">
+      <div>
+        <h1>Le restaurant qu'il vous faut</h1>
+        <p>Une adresse incontournable pour vos moments de détente✨ Une vue imprenable sur le lac de Tunis 🌅 Une cuisine authentique🍽️ & un café-restaurant unique</p>
+        <a class="bouton" href="#reservation">Réserver une table</a>
+      </div>
+      <img src="img/IMG-20230830-WA0007.jpg" alt="Salle du restaurant ">
+    </section>
+
+    <section id="carte">
+      <h2>La carte</h2>
+      <div class="plats">
+        <article class="plat">
+          <img src="img/IMG-20230830-WA0005.jpg" alt="pizza épicée">
+          <h3>Pizza texane</h3>
+          <p>26 DT</p>
+        </article>
+        <article class="plat">
+          <img src="img/IMG_20180824_153120.jpg" alt="chili">
+          <h3>Quesadillas</h3>
+          <p>24 DT</p>
+        </article>
+        <article class="plat">
+          <img src="img/20210822_204552.jpg" alt="pizza fruit de mer">
+          <h3>pizza fruit de mer</h3>
+          <p>29 DT</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p>
+        <i>Nous sommes passionnés par notre cuisine</i> <br>
+            Nous avons ouvert ce restaurant parce que notre quartier avait besoin d'un endroit où l'on peut passer un mardi,
+            partager une pizza, et ne pas y réfléchir à deux fois. Pas de nappes blanches,
+            pas de chichis, juste une pâte à laquelle nous tenons vraiment, des sauces faites maison,
+            et des pâtes qui font mouche à chaque fois.
+            Nos recettes viennent des quatre coins du monde !
+            Le genre de cuisine faite pour être partagée,
+            commentée, et commandée à nouveau la semaine suivante.
+            Nous gardons les choses simples volontairement : de bons ingrédients, bien travaillés,
+            à des prix qui donnent envie de revenir.  
+      </p>
+      <h3>L'équipe</h3>
+      <ul>
+        <li>
+          <strong>Shahd nebli, fondatrice </strong> — a passé un été
+          à apprendre la pâte à la dure et ajuste encore la recette chaque semaine.
+        </li>
+        <li>
+          <strong>Romario , chef de cuisine</strong> — dirige le poste des pâtes et refuse de prendre
+          des raccourcis sur le ragoût.
+        </li>
+      </ul>
+
+      <h3>Ce qui nous tient à cœur</h3>
+      <ul>
+        <li>Pâte fermentée 8 heures. Résultat ? Légère, croustillante, facile à partager</li>
+        <li>Tomates San Marzano</li>
+        <li>Pâtes fraîches faites maison</li>
+        <li>Spécialités de saison provenant de notre ferme locale livrées chaque matin</li>
+      </ul>
+      <h3>Nous trouver</h3>
+      <p>
+        Les clients sans réservation sont toujours les bienvenus, mais les week-ends se remplissent vite : 
+        <a href="#reservation">réservez une table</a> ou passez simplement nous voir.<br>
+      </p>
+
+    </section>
+    
+    <section id="reservation">
+      <h2>Réservations</h2>
+      <form id="fres" onSubmit="return verifierFormulaire();verifierFormulaire()" >
+        <fieldset id="form1">
+          <legend>Reserver Ici</legend>
+          <table>
+            <tr>
+              <td>Nom et prenom :</td>
+              <td><input type="text" name="name" id="name" size="30" placeholder="ssaisir votre nom" required></td>
+            </tr>
+            <tr>
+              <td>Tel :</td>
+              <td><input type="tel" name="phone" id="phone" size="30" placeholder="saisir votre num de tel" required></td>
+            </tr>
+            <tr>
+              <td>Addresse Email  :</td>
+              <td><input type="email" name="email" id="email" size="30" placeholder="saisir vtr @ email" required></td>
+            </tr>
+          </table>
+        </fieldset>
+
+        <fieldset id="form2">
+          <legend>Details du reservation </legend>
+
+          <table>
+            <tr>
+              <td>Date :</td>
+              <td><input type="date" name="date" id="date" required></td>
+            </tr>
+            <tr>
+              <td>heure :</td>
+              <td><input type="time" name="time" id="time" required></td>
+            </tr>
+            <tr>
+              <td>Nombre de convives :</td>
+              <td><input type="number" name="guests" id="guests" size="28" value="2" min="1" max="20" required></td>
+            </tr>
+            <tr>
+              <td>Préférence de place :</td>
+              <td>
+                <select name="seating" id="seating">
+                  <option value="indoor">Intérieur</option>
+                  <option value="outdoor">Extérieur</option>
+                  <option value="no-preference">Aucune préférence</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>Demandes spéciales :</td>
+              <td><textarea name="requests" rows="4" cols="30" id="requests" placeholder="Allergies, anniversaire, chaise haute..."></textarea></td>
+            </tr>
+          </table>
+        </fieldset>
+
+        <input type="submit" id="btnReserver" value="Réserver">
+        <input type="reset" id="btnReset" value="Réinitialiser" >
+      </form>
+      <div id="recu" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ouvert du mardi au dimanche, de 10 h à 23 h</p>
+    <address>Lac 2, Tunis. Téléphone : 71 020 525</address>
+  </footer>
+</body>
+</html>

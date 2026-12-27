@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="carte">
+    <h1>Mes tâches</h1>
+    <div class="saisie">
+      <input type="text" id="champ" placeholder="Nouvelle tâche">
+      <button onclick="ajouter()">Ajouter</button>
+    </div>
+    <div class="filtres">
+      <button id="toutes" onclick="filtrer('toutes')">Toutes</button>
+      <button id="actives" onclick="filtrer('actives')">Actives</button>
+      <button id="terminees" onclick="filtrer('terminees')">Terminées</button>
+    </div>
+    <ul id="liste"></ul>
+    <p id="compteur"></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

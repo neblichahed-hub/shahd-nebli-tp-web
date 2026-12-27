@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet 4 - Convertisseur d’unités</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+   <header>
+    <h1>projet 4 - convertisseur</h1>
+   </header>
+
+  <div class="mise-en-page">
+    <section class="infos-sup" aria-label="Informations sur les conversions">
+      <article id="reperes" class="carte-info">
+        <h2>Repères courants</h2>
+        <ul>
+          <li><strong>Longueur :</strong> 1 km = 1 000 m · 1 m = 100 cm · 1 mile ≈ 1,6093 km</li>
+          <li><strong>Masse :</strong> 1 tonne = 1 000 kg · 1 kg = 1 000 g · 1 livre ≈ 0,4536 kg</li>
+        </ul>
+      </article>
+
+      <article id="formules" class="carte-info">
+        <h2>Formules de température</h2>
+        <ul>
+          <li><strong>°C → °F :</strong> (°C × 9/5) + 32</li>
+          <li><strong>°F → °C :</strong> (°F − 32) × 5/9</li>
+          <li><strong>°C ↔ K :</strong> K = °C + 273,15</li>
+        </ul>
+      </article>
+
+      <article id="astuces" class="carte-info">
+        <h2>Astuces de saisie</h2>
+        <ul>
+          <li>La virgule (<code>12,5</code>) et le point (<code>12.5</code>) sont acceptés.</li>
+          <li>Utilisez <strong>⇅ Inverser</strong> pour permuter rapidement l’unité de départ et d’arrivée.</li>
+        </ul>
+      </article>
+    </section>
+
+    <main id="convertisseur" class="carte">
+      <h1>Convertisseur d’unités</h1>
+
+      <div class="champ">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie" onchange="remplirUnites()">
+          <option value="longueur">Longueur</option>
+          <option value="masse">Masse</option>
+          <option value="temperature">Température</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="valeur">Valeur à convertir</label>
+        <input type="text" id="valeur" inputmode="decimal" placeholder="Ex. 12,5" oninput="convertir()">
+      </div>
+
+      <div class="ligne-unites">
+        <div class="champ">
+          <label for="depart">De</label>
+          <select id="depart" onchange="convertir()"></select>
+        </div>
+
+        <button type="button" id="inverser" onclick="inverserUnites()">⇅ Inverser</button>
+
+        <div class="champ">
+          <label for="arrivee">Vers</label>
+          <select id="arrivee" onchange="convertir()"></select>
+        </div>
+      </div>
+
+      <p id="resultat" class="resultat" role="status">Saisissez une valeur.</p>
+    </main>
+  </div>
+</body>
+</html>
